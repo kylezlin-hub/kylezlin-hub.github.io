@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kyle Lin | College Board Resume</title>
+    <style>
+        :root {
+            --paper: #ffffff;
+            --bg: #f2efe9;
+            --ink: #1e1b16;
+            --muted: #5a534b;
+            --line: #d8cec0;
+            --accent: #183153;
+            --accent2: #007a6c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            color: var(--ink);
+            background: linear-gradient(140deg, #faf6f0 0%, #f0ece6 100%);
+            line-height: 1.35;
+            padding: 1rem;
+        }
+
+        .toolbar {
+            max-width: 850px;
+            margin: 0 auto 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.7rem;
+            flex-wrap: wrap;
+        }
+
+        .toolbar a,
+        .toolbar button {
+            border: 1px solid var(--line);
+            background: #fff;
+            color: var(--accent);
+            border-radius: 999px;
+            padding: 0.4rem 0.8rem;
+            font-size: 0.88rem;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .toolbar button.primary {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+            font-weight: 600;
+        }
+
+        .resume {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            box-shadow: 0 8px 24px rgba(24, 49, 83, 0.12);
+            padding: 1rem 1.15rem;
+        }
+
+        .header {
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 0.6rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: nowrap;
+        }
+
+        .resume-headshot {
+            width: 72px;
+            height: 72px;
+            border-radius: 999px;
+            object-fit: cover;
+            border: 1px solid var(--line);
+            background: #ece8e1;
+            box-shadow: 0 3px 10px rgba(24, 49, 83, 0.08);
+            flex: 0 0 auto;
+        }
+
+        .header-text {
+            min-width: 0;
+        }
+
+        .name {
+            font-size: 1.55rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            color: var(--accent);
+        }
+
+        .meta {
+            margin-top: 0.22rem;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .meta-link {
+            margin-top: 0.14rem;
+            font-size: 0.86rem;
+        }
+
+        .meta-link a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(24, 49, 83, 0.2);
+        }
+
+        .meta-link a:hover {
+            text-decoration: underline;
+        }
+
+        .section {
+            margin-top: 0.66rem;
+        }
+
+        .resume-grid {
+            display: grid;
+            grid-template-columns: 0.95fr 1.55fr;
+            gap: 0.95rem;
+            align-items: stretch;
+        }
+
+        .column .section:first-child {
+            margin-top: 0;
+        }
+
+        .column.left {
+            background: #e7ebef;
+            border: 1px solid #cfd7df;
+            border-radius: 10px;
+            padding: 0.6rem 0.65rem;
+        }
+
+        .column.right {}
+
+        .section.highlight {
+            background: #f7f1df;
+            border: 1px solid #e3d2a2;
+            border-radius: 10px;
+            padding: 0.55rem 0.65rem;
+        }
+
+        .section h2 {
+            font-size: 0.92rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            border-left: 3px solid var(--accent2);
+            border-bottom: 1px solid var(--line);
+            padding-left: 0.4rem;
+            padding-bottom: 0.16rem;
+            margin-bottom: 0.28rem;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 0.12rem;
+        }
+
+        .row strong {
+            font-size: 0.92rem;
+        }
+
+        .date {
+            color: var(--muted);
+            font-size: 0.84rem;
+            white-space: nowrap;
+        }
+
+        ul {
+            padding-left: 1.1rem;
+            margin-top: 0.2rem;
+            display: grid;
+            gap: 0.1rem;
+            font-size: 0.83rem;
+        }
+
+        ul ul {
+            margin-top: 0.12rem;
+            padding-left: 1rem;
+            gap: 0.06rem;
+            font-size: 0.81rem;
+        }
+
+        .sub {
+            font-size: 0.86rem;
+            color: #2a2520;
+        }
+
+        .compact {
+            margin-top: 0.12rem;
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+
+        .section-intro {
+            margin-top: 0.12rem;
+            color: var(--ink);
+            font-size: 0.83rem;
+        }
+
+        .skills-line {
+            font-size: 0.84rem;
+            margin-top: 0.16rem;
+        }
+
+        .skills-line strong {
+            color: #2c2823;
+        }
+
+        body.print-mode {
+            background: #fff;
+            padding: 0;
+        }
+
+        body.print-mode .toolbar {
+            display: none;
+        }
+
+        body.print-mode .resume {
+            border: none;
+            box-shadow: none;
+            max-width: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        @media print {
+            @page {
+                size: letter;
+                margin: 0.3in 0.35in 0.3in 0.35in;
+            }
+
+            body {
+                background: #fff;
+                padding: 0;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                color-adjust: exact;
+            }
+
+            .toolbar {
+                display: none !important;
+            }
+
+            .resume {
+                border: none;
+                box-shadow: none;
+                max-width: none;
+                margin: 0;
+                padding: 0;
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .resume-grid {
+                gap: 0.7rem;
+            }
+
+            .header {
+                padding-bottom: 0.45rem;
+                margin-bottom: 0.6rem;
+            }
+
+            .name {
+                font-size: 1.4rem;
+            }
+
+            .meta {
+                font-size: 0.82rem;
+                margin-top: 0.15rem;
+            }
+
+            .meta-link {
+                font-size: 0.8rem;
+            }
+
+            .section {
+                margin-top: 0.5rem;
+            }
+
+            .section h2 {
+                font-size: 0.87rem;
+                margin-bottom: 0.22rem;
+                padding-bottom: 0.12rem;
+            }
+
+            ul {
+                font-size: 0.78rem;
+                gap: 0.06rem;
+                margin-top: 0.15rem;
+            }
+
+            ul ul {
+                margin-top: 0.08rem;
+                padding-left: 0.95rem;
+                gap: 0.04rem;
+                font-size: 0.76rem;
+            }
+
+            .skills-line {
+                font-size: 0.78rem;
+                margin-top: 0.12rem;
+            }
+
+            .section-intro {
+                font-size: 0.78rem;
+                margin-top: 0.1rem;
+            }
+
+            .compact {
+                font-size: 0.77rem;
+                margin-top: 0.08rem;
+            }
+
+            .date {
+                font-size: 0.78rem;
+            }
+
+            .row {
+                margin-bottom: 0.08rem;
+            }
+
+            .row strong {
+                font-size: 0.86rem;
+            }
+
+            .resume-headshot {
+                width: 60px;
+                height: 60px;
+            }
+
+            .sub {
+                font-size: 0.8rem;
+            }
+
+            .column.left {
+                background: #e7ebef;
+                border: 1px solid #cfd7df;
+                padding: 0.5rem 0.6rem;
+            }
+
+            .section.highlight {
+                background: #f7f1df;
+                border: 1px solid #e3d2a2;
+                padding: 0.45rem 0.6rem;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .resume {
+                padding: 0.9rem;
+            }
+
+            .resume-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .name {
+                font-size: 1.35rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="toolbar">
+        <a href="index.html">Back to homepage</a>
+        <button id="downloadBtn" class="primary" type="button" onclick="window.print(); return false;">Download as
+            PDF</button>
+    </div>
+
+    <main class="resume" aria-label="Resume">
+        <header class="header">
+            <div class="header-top">
+                <img class="resume-headshot" src="images/Kyle_headshot.jpg" alt="Kyle Lin headshot" />
+                <div class="header-text">
+                    <div class="name">Kyle Lin</div>
+                    <div class="meta">St. Mark's School of Texas, Class of 2028 | Dallas, Texas | kyle.z.lin@gmail.com |
+                        <a href="https://kylezlin-hub.github.io/" target="_blank"
+                            rel="noopener noreferrer">https://kylezlin-hub.github.io/</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="resume-grid">
+            <div class="column left">
+                <section class="section">
+                    <h2>Education</h2>
+                    <div class="row">
+                        <strong>St. Mark's School of Texas</strong>
+                    </div>
+                    <div class="compact"><em>Expected Graduation: June 2028</em></div>
+                    <ul>
+                        <li><strong>GPA:</strong> 4.0 (Unweighted) / 4.5 (Weighted)</li>
+                        <li><strong>ACT Composite:</strong> 36</li>
+                        <li><strong>SAT Composite:</strong> 1590</li>
+                        <li><strong>Advanced Coursework:</strong> AP Calculus BC (10th), AP Physics C: Mechanics +
+                            Electricity and Magnetism (11th), Advanced Topics in Math: Graph Theory (11th),
+                            Advanced Topics in Math: Multivariable Calculus (12th), Honors Chemistry, Honors Biology
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="section">
+                    <h2>Skills & Interests</h2>
+                    <div class="skills-line"><strong>Skills:</strong> Python Programming, Statistical Models, ML and
+                        Deep Learning Models,
+                        LLM.</div>
+                    <div class="skills-line"><strong>Performing Arts:</strong> Drama Acting, Improv, Poetry Recitation.
+                    </div>
+                    <div class="skills-line"><strong>Interests:</strong> Theater, Water Polo, Swimming, Math & Physics,
+                        AI, Energy Systems, History.</div>
+                </section>
+
+                <section class="section">
+                    <h2>Leadership & Service</h2>
+                    <ul>
+                        <li><strong>School MATHCOUNTS Team Coach</strong> - Coached school MATHCOUNTS students through
+                            weekly problem-solving sessions and competition preparation
+                        </li>
+                        <li><strong>The Food Lounge Dallas Chapter</strong> - Director of Marketing and active service
+                            member</li>
+                        <li><strong>LOGISTEM - Promote STEM to Youth</strong> - Senior Math Lecturer, Science and Math
+                            Tournaments organizer and problem writer</li>
+                    </ul>
+                </section>
+
+                <section class="section">
+                    <h2>Activities</h2>
+                    <ul>
+                        <li>High School Math Team competitor (2024-Present) in advanced mathematics contests</li>
+
+                        <li>Lead & Supporting Actor, Upper School Theater (2024-Present) -Played Mrs. Bennet in
+                            Pride & Prejudice and Robert Grove in ISAS Play The Play That Goes Wrong; mastered physical
+                            comedy & quick role shifts </li>
+                        <li>Improv performer (2024-Present) with regular live performances and unscripted collaboration
+                        </li>
+                        <li>Varsity Water Polo (2024-Present)
+                        </li>
+                        <li>Varsity Swimming (2024-Present) </li>
+                        <li>Mental Health Club (2024-Present) - Hosting events and initiatives to improve campus
+                            awareness on mental
+                            health</li>
+                    </ul>
+                </section>
+            </div>
+
+            <div class="column right">
+                <section class="section highlight">
+                    <h2>Honors & Awards</h2>
+                    <ul>
+                        <li>Mathematical Olympiad Program (MOP) Invitee and Camper, 2025</li>
+                        <li>USA Junior Mathematical Olympiad (USAJMO) Awardee: Top Honor (2025), Honorable Mention
+                            (2026)</li>
+                        <li>American Mathematics Masters of Competitions (AMM) Awardee - Honorable Mention (2026)</li>
+                        <li>1st Place, American Computer Science League (ACSL) Intermediate 5 Programming Contest
+                            (2026), perfect scores in all four rounds
+                        </li>
+                        <li>AMC 10/12 Honor Roll (2023,2024-Distinguished Roll,2025,2026) </li>
+                        <li>Texas A&amp;M High School Mathematics Contest Awardee - Best Student Open Division (2nd
+                            place, 2026)</li>
+                        <li>Poetry Out Loud National Recitation Contest, State Finalist (2025)</li>
+                        <li>National Latin Exam - Silver Medalist (2025)</li>
+                        <li>Outstanding Achievement in Calculus Award (2026)</li>
+                        <li>Community Service Gold Award (2026)</li>
+                        <li>History and Social Science Award (2025)</li>
+                    </ul>
+                </section>
+
+                <section class="section">
+                    <h2>Research Experience </h2>
+                    <div class="row">
+                        <strong>UT Dallas AI Safety Lab Research Intern</strong>
+                        <span class="date">Summer 2026 - Present</span>
+                    </div>
+                    <div class="compact">Advised by Dr.Feng Chen, Director of the UTD AI Safety Lab</div>
+                    <ul>
+                        <li>Researched Adaptive Influence Balancing for multi-agent LLM debates with uncertainty-aware
+                            reliability analysis</li>
+                    </ul>
+
+                    <div class="row" style="margin-top:0.35rem;">
+                        <strong>Independent Research, Renewable Grid Analytics</strong>
+                        <span class="date">2025-Present</span>
+                    </div>
+                    <ul>
+                        <li>Built forecasting pipelines across load, solar, and wind datasets comprising 5 years of
+                            ERCOT data with explicit
+                            uncertainty quantification</li>
+                        <li>Analyzed ERCOT seasonality, weather sensitivity, and operational volatility in power systems
+                        </li>
+                        <li><strong>GitHub Portfolio:</strong> Open-source implementations of forecasting, machine
+                            learning, and
+                            AI research projects. <a href="https://github.com/kylezlin-hub" target="_blank"
+                                rel="noopener noreferrer">https://github.com/kylezlin-hub</a>.</li>
+                    </ul>
+                </section>
+
+                <section class="section">
+                    <h2>Selected Independent Projects</h2>
+                    <div class="section-intro">Developed machine learning expertise through open-source implementation,
+                        and Kaggle competitions, applying AI techniques to
+                        real-world forecasting and predictive analytics using public datasets.</div>
+                    <ul>
+                        <li><strong>Renewable Grid Risk Analysis:</strong> Developed a framework for net-load
+                            variability and ramping risk under high renewable penetration</li>
+                        <li><strong>Kaggle Competition - Predict Customer Churn:</strong> Built and blended
+                            HistGradientBoosting and CatBoost models, achieving an AUC score of 0.91346 in binary churn
+                            prediction, 0.005 behind the winning score of 0.91856.</li>
+                        <li><strong>Kaggle Project - Electricity Balance Forecast:</strong> Built and
+                            compared direct
+                            vs. component forecasting pipelines, with a tuned component approach achieving stronger
+                            validation MAE/RMSE for load-solar-wind balance prediction</li>
+                    </ul>
+                </section>
+
+                <section class="section">
+                    <h2>Selected Earlier Achievement</h2>
+                    <ul>
+                        <li><strong>MIT App Inventor Appathon (Global Appathon)</strong> - 1st Place, Youth Team Track
+                            (2021); Co-developed Lost-n-Found as technical lead on a two-person team. Selected as the
+                            top youth project by an international judge panel from worldwide submissions </li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+    </main>
+
+</body>
+
+</html>
